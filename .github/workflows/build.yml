@@ -1,0 +1,41 @@
+name: Build firmware
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # QMK release to build against. To update, change this and check the build passes.
+  QMK_VERSION: "0.35.2"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: ghcr.io/qmk/qmk_cli
+    steps:
+      - name: Check out QMK
+        uses: actions/checkout@v7
+        with:
+          repository: qmk/qmk_firmware
+          ref: ${{ env.QMK_VERSION }}
+          submodules: recursive
+
+      - name: Check out keymap
+        uses: actions/checkout@v7
+        with:
+          path: keyboards/crkbd/keymaps/york
+
+      - name: Compile
+        run: |
+          git config --global --add safe.directory '*'
+          qmk compile -kb crkbd/rev1 -km york
+
+      - name: Upload firmware
+        uses: actions/upload-artifact@v7
+        with:
+          name: york-corne-firmware
+          path: crkbd_rev1_york.hex
+          if-no-files-found: error
