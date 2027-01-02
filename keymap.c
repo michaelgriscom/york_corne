@@ -29,6 +29,16 @@ const char chordal_hold_layout[MATRIX_ROWS][MATRIX_COLS] PROGMEM = LAYOUT_split_
     '*', '*', '*', '*', '*', '*'
 );
 
+uint16_t get_tapping_term(uint16_t keycode, keyrecord_t* record) {
+  switch (keycode) {
+    case LALT_T(KC_R):
+    case LALT_T(KC_I):
+      return ALT_TAPPING_TERM;
+    default:
+      return TAPPING_TERM;
+  }
+}
+
 // Flow Tap: no holds right after another key is released. Shift is exempt, since
 // capitals and symbols like ? often come straight after a letter.
 uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t* record, uint16_t prev_keycode) {

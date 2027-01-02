@@ -5,8 +5,12 @@
 #define TAPPING_TERM 200
 
 // Home row mods.
-#define PERMISSIVE_HOLD    // Settle as hold when another key is tapped inside it.
-#define CHORDAL_HOLD       // ...but only for keys on the opposite hand.
+// A key becomes a modifier or layer only once it has been held for TAPPING_TERM.
+// Don't add PERMISSIVE_HOLD: it fired shortcuts during fast typing ("a" then Space
+// sent Ctrl+Space).
+#define TAPPING_TERM_PER_KEY
+#define ALT_TAPPING_TERM 350 // Longer, so a slow R or I can't type symbols like ø.
+#define CHORDAL_HOLD       // Same-hand keys pressed before then are always letters.
 #define FLOW_TAP_TERM 75   // Counts from the last key release. Lower it if mods get missed.
 // #define SPECULATIVE_HOLD // Uncomment for instant Shift/Ctrl + mouse click.
 
