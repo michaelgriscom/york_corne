@@ -34,7 +34,7 @@ Both halves need the same firmware.
 ### Base
 
 ```text
-|  `   |  Q   |  W   |  F   |  P   |  B   |    |  J   |  L   |  U   |  Y   |  '   |  \   |
+|  `   |  Q   |  W   |  F   |  P   |  B   |    |  J   |  L   |  U   |  Y   |  '   | Dict |
 |  [   |  A   |  R   |  S   |  T   |  G   |    |  M   |  N   |  E   |  I   |  O   |  =   |
 |  ]   |  Z   |  X   |  C   |  D   |  V   |    |  K   |  H   |  ,   |  .   |  /   |  ;   |
                      | Esc  |Space | Tab  |    |Enter | Bspc | Del  |
@@ -111,6 +111,12 @@ the keyboard into flashing mode.
 
 **Caps Word:** hold both home row Shifts (T and N) to type one word in capitals. It
 turns off at the end of the word.
+
+**Dictation (`Dict`, top right):** holds Right Command, which is the default dictation
+shortcut for Quick write in the Claude desktop app on a Mac. Hold the key to talk, or tap
+it to start and tap again to stop. While it's locked on, any other key only stops it, and
+Esc cancels the dictation. It unlocks by itself after two minutes. `\` is on the numbers
+layer.
 
 ## Tuning the home row mods
 
