@@ -20,6 +20,61 @@ enum {
 #define U_CUT LCMD(KC_X)
 #define U_UND LCMD(KC_Z)
 
+// Dictation key for Claude's Quick write, which listens while Right Command is held.
+// Hold it to talk, or tap it to keep Right Command held until the next key press.
+// Nothing else sends Right Command, so other shortcuts can't start dictation.
+enum { U_DICT = SAFE_RANGE };
+#define DICT_TAP_MS 250
+#define DICT_MAX_MS 120000 // Quick write stops by itself after two minutes.
+
+static bool dict_down = false;    // key is physically held
+static bool dict_locked = false;  // tapped, so Right Command stays held
+static bool dict_used = false;    // another key was pressed during the hold
+static uint32_t dict_timer = 0;
+
+static void dict_stop(void) {
+  dict_locked = false;
+  unregister_mods(MOD_BIT(KC_RGUI));
+}
+
+bool process_record_user(uint16_t keycode, keyrecord_t* record) {
+  if (keycode == U_DICT) {
+    if (record->event.pressed) {
+      if (dict_locked) {
+        dict_stop();
+      } else {
+        dict_down = true;
+        dict_used = false;
+        dict_timer = timer_read32();
+        register_mods(MOD_BIT(KC_RGUI));
+      }
+    } else if (dict_down) {
+      dict_down = false;
+      if (!dict_used && timer_elapsed32(dict_timer) < DICT_TAP_MS) {
+        dict_locked = true;
+      } else {
+        dict_stop();
+      }
+    }
+    return false;
+  }
+  if (record->event.pressed) {
+    dict_used = true;
+    if (dict_locked) {
+      // Esc goes through first, since it cancels a dictation. Any other key only
+      // ends the dictation, so it can't become an accidental Cmd shortcut.
+      if (record->tap.count && get_tap_keycode(keycode) == KC_ESC) { tap_code(KC_ESC); }
+      dict_stop();
+      return false;
+    }
+  }
+  return true;
+}
+
+void housekeeping_task_user(void) {
+  if (dict_locked && timer_elapsed32(dict_timer) > DICT_MAX_MS) { dict_stop(); }
+}
+
 // Chordal Hold: same-hand rolls are always taps. Thumbs ('*') are exempt so
 // layer holds still work with keys on either hand.
 const char chordal_hold_layout[MATRIX_ROWS][MATRIX_COLS] PROGMEM = LAYOUT_split_3x6_3(
@@ -49,8 +104,8 @@ uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t* record, uint16_t prev_
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   [BASE] = LAYOUT_split_3x6_3(
-    KC_GRV, KC_Q, KC_W, KC_F, KC_P, KC_B, KC_J, KC_L, KC_U, KC_Y, KC_QUOT, KC_BSLS,
-    KC_LBRC, LCTL_T(KC_A), LALT_T(KC_R), LGUI_T(KC_S), LSFT_T(KC_T), KC_G, KC_M, RSFT_T(KC_N), RGUI_T(KC_E), LALT_T(KC_I), RCTL_T(KC_O), KC_EQL,
+    KC_GRV, KC_Q, KC_W, KC_F, KC_P, KC_B, KC_J, KC_L, KC_U, KC_Y, KC_QUOT, U_DICT,
+    KC_LBRC, LCTL_T(KC_A), LALT_T(KC_R), LGUI_T(KC_S), LSFT_T(KC_T), KC_G, KC_M, RSFT_T(KC_N), LGUI_T(KC_E), LALT_T(KC_I), RCTL_T(KC_O), KC_EQL,
     KC_RBRC, KC_Z, KC_X, KC_C, KC_D, KC_V, KC_K, KC_H, KC_COMM, KC_DOT, KC_SLSH, KC_SCLN,
     LT(FUN, KC_ESC), LT(NUM, KC_SPC), LT(SYM, KC_TAB), LT(MOUSE, KC_ENT), LT(NAV, KC_BSPC), LT(MEDIA, KC_DEL)
   ),
