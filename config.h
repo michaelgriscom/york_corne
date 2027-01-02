@@ -4,19 +4,23 @@
 #undef TAPPING_TERM
 #define TAPPING_TERM 200
 
-// Prevent normal rollover on alphas from accidentally triggering mods.
-#define IGNORE_MOD_TAP_INTERRUPT
+// Home row mods.
+// A key becomes a modifier or layer only once it has been held for TAPPING_TERM.
+// Don't add PERMISSIVE_HOLD: it fired shortcuts during fast typing ("a" then Space
+// sent Ctrl+Space).
+#define TAPPING_TERM_PER_KEY
+#define ALT_TAPPING_TERM 350 // Longer, so a slow R or I can't type symbols like ø.
+#define CHORDAL_HOLD       // Same-hand keys pressed before then are always letters.
+#define FLOW_TAP_TERM 75   // Counts from the last key release. Lower it if mods get missed.
+// #define SPECULATIVE_HOLD // Uncomment for instant Shift/Ctrl + mouse click.
 
-// Enable rapid switch from tap to hold, disables double tap hold auto-repeat.
-#define TAPPING_FORCE_HOLD
+// Rapid switch from tap to hold, disables double tap hold auto-repeat.
+// (Replaces TAPPING_FORCE_HOLD.)
+#define QUICK_TAP_TERM 0
 
-// Auto Shift
-#define NO_AUTO_SHIFT_ALPHA
-#define AUTO_SHIFT_TIMEOUT TAPPING_TERM
-#define AUTO_SHIFT_NO_SETUP
-
-// Recommended for heavy chording.
-#define QMK_KEYS_PER_SCAN 4
+// Caps Word: hold both home row Shifts. No idle timeout, as before.
+#define BOTH_SHIFTS_TURNS_ON_CAPS_WORD
+#define CAPS_WORD_IDLE_TIMEOUT 0
 
 // Mouse key speed and acceleration.
 #undef MOUSEKEY_DELAY
