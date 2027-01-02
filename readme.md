@@ -118,14 +118,15 @@ These settings are in [config.h](config.h):
 
 | Problem | Change |
 |---|---|
+| Shortcuts fire by accident while typing | Raise `TAPPING_TERM` (try 230) |
+| Modifiers take too long | Lower `TAPPING_TERM` (try 180) |
+| Symbols like ø appear while typing | Raise `ALT_TAPPING_TERM` |
 | Ctrl, Alt or Cmd doesn't trigger right after a letter | Lower `FLOW_TAP_TERM` (try 50) |
-| Shift doesn't trigger | Keep it held until the other key is released, or lower `TAPPING_TERM` |
-| Ctrl, Alt or Cmd triggers by accident in fast typing | Raise `FLOW_TAP_TERM` |
-| One-handed shortcuts take too long | Lower `TAPPING_TERM` |
 | Shift+click or Ctrl+click lags | Uncomment `SPECULATIVE_HOLD` |
 
-A modifier triggers right away with a key on the opposite hand. With a key on the same
-hand, hold it for `TAPPING_TERM` (200 ms) first.
+A home row key becomes its modifier once you've held it for `TAPPING_TERM` (200 ms), or
+`ALT_TAPPING_TERM` (350 ms) for Alt. For a shortcut on one hand, wait that long before
+pressing the second key.
 
 ## License
 
