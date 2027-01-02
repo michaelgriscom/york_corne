@@ -29,12 +29,11 @@ const char chordal_hold_layout[MATRIX_ROWS][MATRIX_COLS] PROGMEM = LAYOUT_split_
     '*', '*', '*', '*', '*', '*'
 );
 
-// Flow Tap: no holds mid-burst, except Shift right after Space, so that
-// capitalizing the start of a word still works at speed.
+// Flow Tap: no holds right after another key is released. Shift is exempt, since
+// capitals and symbols like ? often come straight after a letter.
 uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t* record, uint16_t prev_keycode) {
+  if (keycode == LSFT_T(KC_T) || keycode == RSFT_T(KC_N)) { return 0; }
   if (!is_flow_tap_key(keycode) || !is_flow_tap_key(prev_keycode)) { return 0; }
-  if (get_tap_keycode(prev_keycode) == KC_SPC &&
-      (keycode == LSFT_T(KC_T) || keycode == RSFT_T(KC_N))) { return 0; }
   return FLOW_TAP_TERM;
 }
 

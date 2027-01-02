@@ -7,7 +7,7 @@
 // Home row mods.
 #define PERMISSIVE_HOLD    // Settle as hold when another key is tapped inside it.
 #define CHORDAL_HOLD       // ...but only for keys on the opposite hand.
-#define FLOW_TAP_TERM 150  // Tap only when typing fast. Lower it if mods get missed.
+#define FLOW_TAP_TERM 75   // Counts from the last key release. Lower it if mods get missed.
 // #define SPECULATIVE_HOLD // Uncomment for instant Shift/Ctrl + mouse click.
 
 // Rapid switch from tap to hold, disables double tap hold auto-repeat.
