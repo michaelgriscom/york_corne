@@ -118,8 +118,9 @@ These settings are in [config.h](config.h):
 
 | Problem | Change |
 |---|---|
-| Modifiers don't trigger when typing quickly | Lower `FLOW_TAP_TERM` (try 120) |
-| Modifiers trigger by accident in fast typing | Raise `FLOW_TAP_TERM` |
+| Ctrl, Alt or Cmd doesn't trigger right after a letter | Lower `FLOW_TAP_TERM` (try 50) |
+| Shift doesn't trigger | Keep it held until the other key is released, or lower `TAPPING_TERM` |
+| Ctrl, Alt or Cmd triggers by accident in fast typing | Raise `FLOW_TAP_TERM` |
 | One-handed shortcuts take too long | Lower `TAPPING_TERM` |
 | Shift+click or Ctrl+click lags | Uncomment `SPECULATIVE_HOLD` |
 
